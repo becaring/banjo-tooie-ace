@@ -31,7 +31,7 @@ Two things will break the sync:
 
 ## BizHawk movies
 
-`movies/` has the escape and control runs as `.bk2` files. They hold the same inputs as the text files, plus the starting save and the controller setup, so they play without the script. BizHawk warns you if your ROM or version doesn't match.
+`movies/` has the escape and control runs as `.bk2` files. They hold the same inputs as the text files, plus the starting cartridge save and the controller setup, so they play without the script. The save is embedded as SaveRAM (`MovieSaveRam.bin`, identical to `start-cheats-off.SaveRAM`). There is no savestate in them, and they start from power-on. BizHawk warns you if your ROM or version doesn't match.
 
 We made them from the text inputs with BizHawk's own movie code, so the rerecord count in the header doesn't mean anything. Movie frame numbers are one higher than the ones in the checkpoint files, because the script starts one frame after power-on.
 

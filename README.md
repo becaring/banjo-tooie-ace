@@ -14,7 +14,7 @@ Most of the technical work was done with AI (Claude Code), directed by hoppi, on
 
 You need BizHawk 2.11.1 on Windows and your own US ROM. The kit doesn't include one.
 
-The easy way is the movie file. Open the ROM in BizHawk, go to File > Movie > Play Movie and pick `movies/banjo-tooie-ace-escape.bk2`. The save is built into it. There's also a `control` movie, which is the same run without the instruction that matters.
+The easy way is the movie file. Open the ROM in BizHawk, go to File > Movie > Play Movie and pick `movies/banjo-tooie-ace-escape.bk2`. The cartridge save (SaveRAM, not a savestate) is built into it, and the movie starts from power-on. There's also a `control` movie, which is the same run without the instruction that matters.
 
 The script below plays the same inputs, and it also logs what's going on in memory:
 
