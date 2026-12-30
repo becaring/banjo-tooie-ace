@@ -1,0 +1,12 @@
+mode cheats-off, first frame 1
+jinjo-village      frame 5188 | map 142 mode 3 | moves 30/40, Jiggies 90, note flags 153 of 153, save slot 0 | cheats on: 536 537 538 53a 53c 53d 5a3  | cutscene id 0 | controller words 00000000 00000000 00000000 0801e6d0 | position -6706 -1077 3702
+   memory hash ED7BF49AF05041EE
+mayahem-temple     frame 6480 | map b8 mode 3 | moves 30/40, Jiggies 90, note flags 153 of 153, save slot 0 | cheats on: 536 537 538 53a 53c 53d 5a3  | cutscene id 0 | controller words 00000000 00000000 00000000 0801e6d0 | position -4700 -191 4895
+   memory hash 135C434BF9231250
+code-chamber       frame 9316 | map bc mode 3 | moves 30/40, Jiggies 90, note flags 153 of 153, save slot 0 | cheats on: 536 537 538 53a 53c 53d 5a3  | cutscene id 0 | controller words 00000000 00000000 00000000 0801e6d0 | position 1491 0 -6
+   memory hash 9E78CE73C90CC94E
+end                frame 13097 | map 18b mode 3 | moves 1/40, Jiggies 0, note flags 0 of 153, save slot -1 | cheats on: none | cutscene id 0 | controller words 00000000 00000000 00000000 0801e6d0 | position 0 0 0
+   memory hash 95EED344DDB6BAC8
+checkpoints: 0 match, 0 differ
+RESULT: cheats on: none
+done

@@ -1,0 +1,9 @@
+-- jb_p4prep: leaves the warp menu, does the 4 warp trips of full.lua (they load the block holding 76e05e44), NO MEMORY WRITE (cheats already off in the save), saves p4start-<seed>-CLEAN. Then reports the pad words and B's position.
+dofile((os.getenv("TOOIE_ROOT") or ".").."/research/claude/jb_lib.lua") dofile((os.getenv("TOOIE_ROOT") or ".").."/research/claude/nav.lua") QUIET=true local P=(os.getenv("TOOIE_ROOT") or ".").."/work/pim/claude/jb/p4/" LOGF=assert(io.open(P.."prep-"..os.getenv("S0")..".txt","w"))
+local ok,e=xpcall(function() for s=tonumber(os.getenv("S0")),tonumber(os.getenv("S0")) do loadcp(P.."f4b-"..s.."-ck-solo-pad.State","x") local function back() local g=false for i=1,700 do step() if not active() then g=true elseif g and cur()==1 then break end end end
+ idle(3,{A=true}) idle(30) idle(3,{A=true}) back() idle(120) for n=2,4 do idle(4,{B=true}) idle(90) idle(3,{A=true}) idle(30) idle(3,{A=true}) back() idle(120) end
+ local x,y,z=pos() log("%d after 4 trips map %x pos %.0f %.0f %.0f",s,mapid(),x or 0,y or 0,z or 0)
+ walk(0,3630,{r=25,max=300}) idle(120) for i=1,8 do if cur()==1 then break end idle(3,{B=true}) idle(40) end idle(60)
+ dofile((os.getenv("TOOIE_ROOT") or ".").."/research/dialog/flags.lua") log("%d cheats on: [%s]",s,cheatson()) idle(5)
+ local t="" for a=0x79B40,0x79B54,4 do t=t..string.format("%08x ",r32(a)) end log("%d state %x idx %d X %s pads %s",s,cur(),r8(stick()+0x66),cluster() and string.format("%x",cluster()) or "-",t) do local f=io.open(P.."p4start-"..s..".inputs","w") f:write(table.concat(INPUTS,"\n").."\n") f:close() end savestate.save(P.."p4start-"..s.."-CLEAN.State",true)
+ local h={} local A=actions() for k=1,25 do A[1]() if not alive() then log("dead") break end local X=cluster() or -1 h[X]=(h[X] or 0)+1 end local o="" for x,c in pairs(h) do o=o..string.format("%x:%d ",x,c) end log("   25 pauses: %s",o) end end,debug.traceback) if not ok then log("ERR %s",e) end finish()

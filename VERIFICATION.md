@@ -1,0 +1,20 @@
+# What we checked
+
+We ran all three modes on 2026-12-30 from copies of this kit in a separate folder, with a clean BizHawk 2.11.1 that had none of our settings or saves. The only other thing it used was the ROM.
+
+| Check | Result |
+|---|---|
+| One session from power-on | Yes, 43,375 frames |
+| Memory edits or savestates | None. `ace_replay.lua` has no call that writes memory or loads a state |
+| Cheats | None on at any point we logged in the escape or control run |
+| Typed code runs | The CPU reaches 0x80079B40 at frame 37296, and the cutscene ID turns into 7A while `A52875EC` is held |
+| Escape | Banjo is in play at Cauldron Keep, out of the demo |
+| End state | 40 of 40 moves, 0 Jiggies, 0 note flags, save slot -1 |
+| Memory checkpoints | 7 of 7 match in both the escape and control runs |
+| Still playable | Banjo moves in all three stick directions we tried |
+| Without the store | The ID never changes, and the game is still in its demos at frame 52,191 |
+| Turning the cheats off | Gives `start-cheats-off.SaveRAM` byte for byte |
+
+We edited the documents after these runs. The script, inputs, saves and config are the ones we tested.
+
+We did all this ourselves on one Windows PC, and we don't know of anyone outside the project who has confirmed it yet. We used `-Fast` for these runs and didn't test `-Play` in this package. The memory hashes cover the 4 MB of base memory and leave out the expansion memory and the rest of the console's state.

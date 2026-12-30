@@ -1,0 +1,34 @@
+name: The replay didn't work
+description: The run went out of sync, crashed or gave a different result
+body:
+  - type: textarea
+    id: log
+    attributes:
+      label: Log file
+      description: Drag in the .log file from the kit's output folder (escape.log, control.log or cheats-off.log), or paste all of it. We can't look into a report without it. If there is no log, paste what PowerShell printed.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - escape
+        - control
+        - cheats-off
+    validations:
+      required: true
+  - type: input
+    id: bizhawk
+    attributes:
+      label: BizHawk version
+      placeholder: 2.11.1
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say if you used -Fast or -Play, or changed anything. Please don't attach ROMs.
+    validations:
+      required: true

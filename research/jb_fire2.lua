@@ -1,0 +1,26 @@
+-- jb_fire: step 5. From a c4 state (live markers contain [a][B]): relayout with pauses until loaded code lies on the push slot, Snooze with the solved tilt, watch for the CPU inside controller data (0x80079B3C..5F).
+-- Joypad only; exec hooks only read. Logs every host, saves the state before each hit.
+dofile((os.getenv("TOOIE_ROOT") or ".").."/research/claude/jb_lib.lua") local SEED,ST=tonumber(os.getenv("SEED")),os.getenv("ST") openlog("fire-"..SEED) loadtabs() math.randomseed(SEED*7919+1) local R=math.random
+local fr,arr,ctl=0,nil,0 local s0=step step=function(...) fr=fr+1 s0(...) end
+local function regs() local s="" for _,n in ipairs{"ra","a0","a1","a2","v0","sp"} do local ok,v=pcall(emu.getregister,n.."_lo") s=s..n.."="..(ok and v and string.format("%08x",v&0xffffffff) or "?").." " end return s end
+-- one-shot hooks, re-armed before each try: with 4 pads the CPU loops in the block and a permanent hook stalls the emulator
+local ids={} local function arm() for _,i in pairs(ids) do event.unregisterbyid(i) end ids={} for a=0x79B3C,0x79B5C,4 do ids[a]=event.on_bus_exec(function() if ids[a] then event.unregisterbyid(ids[a]) ids[a]=nil end if not arr then arr=string.format("pc %08x f%d word %08x | %s",a|0x80000000,fr,r32(a),regs()) end end,a|0x80000000) end end
+event.on_bus_exec(function() ctl=ctl+1 end,0x80087A58) -- control hook, may stay 0
+event.on_bus_exec(function() ctl=ctl+1000 end,0x800C9B84) -- called when the pause menu opens or closes play (1E80A70.c): proves hooks work
+local function jumps() local L=live() if L[2]>=0x7f800000 then return {} end local o={} for _,c in ipairs(tilts({L[2],L[3],L[4],L[5],L[6]},function(w) return w>=0x0801E6CF and w<=0x0801E6D3 end)) do if c[4]>=2 then o[#o+1]=c end end table.sort(o,function(x,y) return (x[3]<=0x0801E6D0 and 0 or 1)<(y[3]<=0x0801E6D0 and 0 or 1) end) return o end
+local function where(d) for _,o in pairs(overlays()) do local t=o.text&0x7fffff if d>=t and d<t+o.tsize then return o.name,d-t end end end
+-- same exit rule as jb_ace.lua: past the 7 pushed words the host must still load ra before its stack is released, or the game cannot resume
+local function hasexit(d) for a=d+28,d+28+0x400,4 do local w=r32(a) if w>>16==0x27bd and (w&0x8000)~=0 then return false end if w>>16==0x8fbf then return true end end return false end
+local function menu() waitstate(1,200) idle(3,{B=true}) idle(R(20,110)) for i=1,8 do if cur()==1 then break end idle(3,{B=true}) idle(R(12,50)) end waitstate(1,200) end
+local ok,e=xpcall(function() local T0=os.time() loadcp(CH..ST..".State",ST) idle(5) local j=jumps() assert(#j>0,"no jump tilt") local n=r8(stick()+0x66) log("idx %d live %s tilts %d first (%d,%d)->%08x",n,lives(),#j,j[1][1],j[1][2],j[1][3])
+ local cur1=memorysavestate.savecorestate() local ci={table.unpack(INPUTS)} local seen,tries,hits=({}),0,0 local A=actions()
+ while os.time()-T0<tonumber(os.getenv("SECS")) do memorysavestate.loadcorestate(cur1) INPUTS={table.unpack(ci)} idle(R(0,30)) for q=1,R(1,4) do local r=R(12) if r<=5 then menu() elseif r<=8 then cyc(R(10,70),R(3,60)) else A[R(#A)]() end if not alive() then break end end waitstate(1,300)
+  RN=(RN or 0)+1 local al=alive() if al then DEAD=0 else DEAD=(DEAD or 0)+1 end HB=HB or {} local bk="dead" if al then local d0=stick()+28*n bk="?" heapwalk(d0,d0+4,function(a,nx,f) local o=overlays()[a+0x10] bk=(o and o.name or "blk")..string.format(" %x %s",nx-a,f==0 and "free" or string.format("f%x",f&0xff)) end) if where(d0) then bk="CODE "..where(d0) end end HB[bk]=(HB[bk] or 0)+1
+  if RN%25==0 then memorysavestate.removestate(cur1) loadcp(CH..ST..".State",ST) idle(5) cur1=memorysavestate.savecorestate() ci={table.unpack(INPUTS)} al=true end
+  if RN%40==0 then local h={} for k,v in pairs(HB) do h[#h+1]={v,k} end table.sort(h,function(x,y) return x[1]>y[1] end) local t="" for i=1,math.min(9,#h) do t=t..h[i][2]..":"..h[i][1].." | " end log("rounds %d idx %d: %s",RN,al and r8(stick()+0x66) or -1,t) end if DEAD>6 then log("emulator broken, ending") break end
+  if alive() and r8(stick()+0x66)==n and #jumps()>0 then memorysavestate.removestate(cur1) cur1=memorysavestate.savecorestate() ci={table.unpack(INPUTS)}
+   local d=stick()+28*n local h,off=where(d) local key=h and h.."+"..string.format("%x",off) if key and hasexit(d) and (seen[key] or 0)<3 then seen[key]=(seen[key] or 0)+1 tries=tries+1 local pre=memorysavestate.savecorestate() arr=nil arm() fr=0 local q=j[1+(seen[key]-1)%math.min(#j,2)] local before=r32(d)
+    local ok2,why=snooze(q[1],q[2]) for f=1,240 do if arr then break end step() end
+    log("try %d host %s | %08x -> %08x want %08x | %s | thread %d | ctl %d | %s",tries,key,before,r32(d),q[3],tostring(why),r16(0x45788+0x10),ctl,arr and "ARRIVED "..arr or "-")
+    if arr then hits=hits+1 local I={table.unpack(INPUTS)} memorysavestate.loadcorestate(pre) INPUTS={table.unpack(ci)} savecp(string.format("c5-%d-h%d",SEED,hits)) log("SAVED c5-%d-h%d tilt %d,%d",SEED,hits,q[1],q[2]) local f=io.open(CH..string.format("c5-%d-h%d-fire.inputs",SEED,hits),"w") f:write(table.concat(I,"\n",#ci+1).."\n") f:close() end memorysavestate.removestate(pre) end
+  end end log("tries %d hits %d",tries,hits) end,debug.traceback) if not ok then log("ERROR %s",e) end finish()
