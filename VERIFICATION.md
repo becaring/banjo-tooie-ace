@@ -15,6 +15,8 @@ We ran all three modes on 2026-12-30 from copies of this kit in a separate folde
 | Without the store | The ID never changes, and the game is still in its demos at frame 52,191 |
 | Turning the cheats off | Gives `start-cheats-off.SaveRAM` byte for byte |
 
+We also played both `.bk2` movies in a clean BizHawk with default settings and no save file. All 7 checkpoints matched in each. The escape movie ended in play at Cauldron Keep with 40 moves, and the control movie ended in a demo. A small script watched memory during these and pressed nothing (`logs/bk2-escape.log` and `logs/bk2-control.log`).
+
 We edited the documents after these runs. The script, inputs, saves and config are the ones we tested.
 
 We did all this ourselves on one Windows PC, and we don't know of anyone outside the project who has confirmed it yet. We used `-Fast` for these runs and didn't test `-Play` in this package. The memory hashes cover the 4 MB of base memory and leave out the expansion memory and the rest of the console's state.

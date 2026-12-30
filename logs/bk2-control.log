@@ -1,0 +1,10 @@
+start frame 1 movie true mode PLAY length 52192
+quagmire frame 6220 hash 43CB20F5CCBBA9DA expected 43CB20F5CCBBA9DA map 15c moves 30
+warp-pad frame 10077 hash B6641A52C6833BAD expected B6641A52C6833BAD map 15d moves 30
+banjo-ready frame 12367 hash 085F31F0805A1522 expected 085F31F0805A1522 map 15d moves 30
+value-written frame 22327 hash 819ED29EF9476156 expected 819ED29EF9476156 map 15d moves 30
+value-read-back frame 26433 hash ED60471790958801 expected ED60471790958801 map 15d moves 30
+pair-lined-up frame 34955 hash D9E98F2E153CCE61 expected D9E98F2E153CCE61 map 15d moves 30
+before-last-snooze frame 37233 hash 3B0BDA668DE26BE1 expected 3B0BDA668DE26BE1 map 15d moves 30
+end frame 52192 hash C5579F346118F77D expected - map eb moves 40
+match 7 of 7 hashes | map eb mode 5 kind 2 slot -1 moves 40 | NOT ESCAPED

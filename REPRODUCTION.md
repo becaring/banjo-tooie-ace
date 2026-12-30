@@ -29,6 +29,12 @@ Two things will break the sync:
 - Starting the script from the Lua Console after the game is already running. It has to start with the ROM, and it stops with a message if it didn't.
 - Reusing a save. BizHawk rewrites the save when it closes, so start from a fresh copy every time. The launcher does this for you.
 
+## BizHawk movies
+
+`movies/` has the escape and control runs as `.bk2` files. They hold the same inputs as the text files, plus the starting save and the controller setup, so they play without the script. BizHawk warns you if your ROM or version doesn't match.
+
+We made them from the text inputs with BizHawk's own movie code, so the rerecord count in the header doesn't mean anything. Movie frame numbers are one higher than the ones in the checkpoint files, because the script starts one frame after power-on.
+
 ## Input files
 
 One line per frame for controller 1: `buttons,stick x,stick y`. The letters are explained at the top of `ace_replay.lua`. Controllers 2 and 4 stay neutral. Controller 3 holds D-pad Up, C-Right and the stick at (-26,-48) for the first 4,500 frames.
