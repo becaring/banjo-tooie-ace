@@ -1,0 +1,36 @@
+mode escape-ares, first frame 1
+at-warp-pad        frame 5541 | map 15d mode 3 | moves 30/40, Jiggies 90, note flags 153 of 153, save slot 0 | cheats on: none | cutscene id 0 | controller words 00000000 00000000 00000000 0801e6d0 | position 6 -2985 3629
+   memory hash 1D2D481F864AE5D4 MATCHES the recording
+ready              frame 7689 | map 15d mode 3 | moves 30/40, Jiggies 90, note flags 153 of 153, save slot 0 | cheats on: none | cutscene id 0 | controller words 00000000 00000000 00000000 0801e6d0 | position 0 -2985 3630
+   memory hash 14C8F06CBA2F6F42 MATCHES the recording
+stage-0            frame 12320 | map 15d mode 3 | moves 30/40, Jiggies 90, note flags 153 of 153, save slot 0 | cheats on: none | cutscene id 0 | controller words 00000000 00000000 00000000 0801e6d0 | position 0 -2985 3630
+   memory hash FE81287217BF336D MATCHES the recording
+stage-2            frame 21373 | map 15d mode 3 | moves 30/40, Jiggies 90, note flags 153 of 153, save slot 0 | cheats on: none | cutscene id 0 | controller words 00000000 00000000 00000000 0801e6d0 | position 0 -2985 3630
+   memory hash D98C359BEAD030EF MATCHES the recording
+stage-4            frame 26226 | map 15d mode 3 | moves 30/40, Jiggies 90, note flags 153 of 153, save slot 0 | cheats on: none | cutscene id 0 | controller words 00000000 00000000 00000000 0801e6d0 | position 0 -2985 3630
+   memory hash CD316A5757579887 MATCHES the recording
+jump-ready         frame 28281 | map 15d mode 3 | moves 30/40, Jiggies 90, note flags 153 of 153, save slot 0 | cheats on: none | cutscene id 0 | controller words 00000000 00000000 00000000 0801e6d0 | position 0 -2985 3630
+   memory hash 547841DB367BD12F MATCHES the recording
+JUMP: the CPU is running controller data, pc 80079b44 (frame 28343)
+   frame 28343: controller 1 word 2000f2c7 | cutscene id at 0x801275EC = 0
+   frame 28345: controller 1 word 00000000 | cutscene id at 0x801275EC = 0
+   frame 28365: controller 1 word 340a8012 | cutscene id at 0x801275EC = 0
+   frame 28405: controller 1 word 000a4c00 | cutscene id at 0x801275EC = 0
+   frame 28445: controller 1 word 2408007a | cutscene id at 0x801275EC = 0
+   frame 28485: controller 1 word a52875ec | cutscene id at 0x801275EC = 0
+   frame 28491: controller 1 word a52875ec | cutscene id at 0x801275EC = 7a
+   frame 28525: controller 1 word 340a801c | cutscene id at 0x801275EC = 7a
+   frame 28565: controller 1 word 000a4c00 | cutscene id at 0x801275EC = 7a
+   frame 28605: controller 1 word 3408f9f5 | cutscene id at 0x801275EC = 7a
+   frame 28645: controller 1 word a528e7b6 | cutscene id at 0x801275EC = 7a
+   frame 28685: controller 1 word 34080806 | cutscene id at 0x801275EC = 7a
+   frame 28725: controller 1 word a528e7b4 | cutscene id at 0x801275EC = 7a
+   frame 28765: controller 1 word 0806f9f5 | cutscene id at 0x801275EC = 7a
+escape             frame 34541 | map 15d mode 3 | moves 40/40, Jiggies 0, note flags 0 of 153, save slot -1 | cheats on: none | cutscene id 0 | controller words 00000050 00000000 00000000 0801e6d0 | position -356 -3003 -1091
+   memory hash D68C4EC365D8F257 MATCHES the recording
+checkpoints: 7 match, 0 differ
+RESULT: ESCAPED (all 40 moves, no save slot, in play at Cauldron Keep: true)
+   still playable: stick 70,0 moves Banjo -356,-1091 -> -364,-1102
+   still playable: stick 0,80 moves Banjo -364,-1102 -> -344,-1103
+   still playable: stick -70,0 moves Banjo -344,-1103 -> 1,-1197
+done

@@ -82,9 +82,18 @@ If you want to try something similar:
 - Skip landing spots in functions that have already restored their return address. The jump works, but the game can't carry on afterwards.
 - Check your starting save for active cheats. We lost hours to that one.
 
+## The same thing on Ares
+
+The inputs from Mupen don't sync on Ares, so we searched again there with the same method. It has its own route to the warp pad and its own memory layout. What changed:
+
+- The final jump is `0801E6D2` (stick at (-14,-57)), and it lands in the overlay `ncbapivot`, at `0x801BE7B4`.
+- The repair words are different: `340A801C`, `000A4C00`, `3408F9F5`, `A528E7B6`, `34080806`, `A528E7B4`, then `0806F9F5` to leave.
+- Each word is held for 40 frames.
+
+The markers, the controller 3 trick and the store `A52875EC` are the same, and so is the way out of the demo.
+
 ## What we don't know yet
 
 - **Console.** Untested. The CPU caches instructions, so it might keep running an old input after you've changed it. The inputs also have to be exact, to the frame and the stick unit, so it would need a playback device. Acurrz pointed out another problem: Banjo games adjust movement to the frame rate, and that has always broken TAS playback on real hardware.
-- **Ares.** A search was running when we packed this. No result yet.
 - **Fresh file.** Untested. You need Snooze Pack, the split-up pads and a way into Cauldron Keep.
 - **Finishing the game from here.** Not part of this kit.

@@ -6,21 +6,23 @@
 |---|---|
 | ROM | Banjo-Tooie (USA), `.z64`, 33,554,432 bytes. SHA-1 `AF1A89E12B638B8D82CC4C085C8E01D4CBA03FB3`, MD5 `40E98FAA24AC3EBE1D25CB5E5DDF49E4` |
 | Emulator | BizHawk 2.11.1, Windows x64 |
-| Core | Mupen64Plus, CPU core setting 1, RSP 0, expansion slot enabled. The full settings are in `config/bizhawk-2.11.1-n64.json` |
+| Core | Mupen runs: Mupen64Plus, CPU core setting 1, RSP 0, expansion slot enabled (`config/bizhawk-2.11.1-n64.json`). Ares runs: Ares64, a Controller Pak in all four controllers (`config/bizhawk-2.11.1-n64-ares.json`) |
 | Controllers | All four ports plugged in. The script handles that, so you don't need a real controller |
 | Shell | Windows PowerShell 5.1 or later |
 
 If Windows blocks the script, use `powershell -ExecutionPolicy Bypass -File .\run-replay.ps1 ...`.
 
-## The three modes
+## The five modes
 
 | Mode | Starts from | Frames | You should see |
 |---|---|---|---|
 | `escape` | `start-cheats-off.SaveRAM` | 43,375 | `7 match, 0 differ`, `RESULT: ESCAPED` |
 | `control` | `start-cheats-off.SaveRAM` | 52,191 | `7 match, 0 differ`, `RESULT: NOT ESCAPED` |
+| `escape-ares` | `start-cheats-off.SaveRAM` | 34,541 | `7 match, 0 differ`, `RESULT: ESCAPED` |
+| `control-ares` | `start-cheats-off.SaveRAM` | 34,541 | `6 match, 0 differ`, `RESULT: NOT ESCAPED` |
 | `cheats-off` | `before-cheats-off.SaveRAM` | 13,097 | `cheats on: none`, resulting save identical |
 
-`control` is the same run with one typed word missing, the store `A52875EC`. The seventh checkpoint is right before the last Snooze, so memory matches in both runs up to there.
+The control runs are the same runs with one typed word missing, the store `A52875EC`. In the Mupen pair the seventh checkpoint is right before the last Snooze, so memory matches in both runs up to there. In the Ares pair, six checkpoints come before the jump, and the escape run has a seventh at the very end.
 
 The launcher checks your ROM, puts a fresh copy of the save and a config in `output/`, and starts BizHawk. The log and a final screenshot end up there too. It doesn't touch your own BizHawk settings or saves.
 
@@ -31,13 +33,13 @@ Two things will break the sync:
 
 ## BizHawk movies
 
-`movies/` has the escape and control runs as `.bk2` files. They hold the same inputs as the text files, plus the starting cartridge save and the controller setup, so they play without the script. The save is embedded as SaveRAM (`MovieSaveRam.bin`, identical to `start-cheats-off.SaveRAM`). There is no savestate in them, and they start from power-on. BizHawk warns you if your ROM or version doesn't match.
+`movies/` has the escape and control runs as `.bk2` files, for Mupen and for Ares (the ones with `ares` in the name). They hold the same inputs as the text files, plus the starting cartridge save and the controller setup, so they play without the script. The save is embedded as SaveRAM (`MovieSaveRam.bin`, identical to `start-cheats-off.SaveRAM`). There is no savestate in them, and they start from power-on. BizHawk warns you if your ROM or version doesn't match.
 
 We made them from the text inputs with BizHawk's own movie code, so the rerecord count in the header doesn't mean anything. Movie frame numbers are one higher than the ones in the checkpoint files, because the script starts one frame after power-on.
 
 ## Input files
 
-One line per frame for controller 1: `buttons,stick x,stick y`. The letters are explained at the top of `ace_replay.lua`. Controllers 2 and 4 stay neutral. Controller 3 holds D-pad Up, C-Right and the stick at (-26,-48) for the first 4,500 frames.
+One line per frame for controller 1: `buttons,stick x,stick y`. The letters are explained at the top of `ace_replay.lua`. Controllers 2 and 4 stay neutral. Controller 3 holds D-pad Up, C-Right and the stick at (-26,-48) during the file select: the first 4,500 frames on Mupen, input lines 1,616 to 1,902 on Ares.
 
 The `*.checkpoints.txt` files list a frame, a hash and a name. The hash is the start of BizHawk's hash of the 4 MB of base memory. The script compares and logs them, and they never affect the inputs.
 

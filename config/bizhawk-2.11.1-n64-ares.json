@@ -1,0 +1,129 @@
+{
+ "LastWrittenFrom": "2.11.1",
+ "PreferredCores": {
+  "N64": "Ares64"
+ },
+ "CoreSyncSettings": {
+  "BizHawk.Emulation.Cores.Consoles.Nintendo.Ares64.Ares64": {
+   "$type": "BizHawk.Emulation.Cores.Consoles.Nintendo.Ares64.Ares64+Ares64SyncSettings, BizHawk.Emulation.Cores",
+   "InitialTime": "2010-01-01T00:00:00",
+   "UseRealTime": false,
+   "CPUEmulation": 0,
+   "IPLVersion": 0,
+   "P1Controller": 2,
+   "P2Controller": 2,
+   "P3Controller": 2,
+   "P4Controller": 2
+  }
+ },
+ "CoreSettings": {
+  "BizHawk.Emulation.Cores.Consoles.Nintendo.Ares64.Ares64": {
+   "$type": "BizHawk.Emulation.Cores.Consoles.Nintendo.Ares64.Ares64+Ares64Settings, BizHawk.Emulation.Cores",
+   "Deinterlacer": 0,
+   "FastVI": false
+  }
+ },
+ "AllTrollers": {
+  "Nintendo 64 Controller": {
+   "P1 A Up": "Up, J1 POV1U",
+   "P1 A Down": "Down, J1 POV1D",
+   "P1 A Left": "Left, J1 POV1L",
+   "P1 A Right": "Right, J1 POV1R",
+   "P1 DPad U": "X1 DpadUp",
+   "P1 DPad D": "X1 DpadDown",
+   "P1 DPad L": "X1 DpadLeft",
+   "P1 DPad R": "X1 DpadRight",
+   "P1 Start": "Enter, J1 B10, X1 Start",
+   "P1 Z": "D, J1 B3, X1 B, X1 LeftTrigger",
+   "P1 B": "S, J1 B1, X1 X",
+   "P1 A": "A, J1 B2, X1 A",
+   "P1 C Up": "Keypad8, J1 RotationZ-, X1 RStickUp",
+   "P1 C Down": "Keypad2, J1 RotationZ+, X1 RStickDown",
+   "P1 C Left": "Keypad4, J1 Z-, X1 RStickLeft",
+   "P1 C Right": "Keypad6, J1 Z+, X1 RStickRight",
+   "P1 L": "Q, J1 B5, X1 LeftShoulder",
+   "P1 R": "W, J1 B6, X1 RightShoulder"
+  }
+ },
+ "AllTrollersAnalog": {
+  "Nintendo 64 Controller": {
+   "P1 X Axis": {
+    "Value": "X1 LeftThumbX Axis",
+    "Mult": 1.0,
+    "Deadzone": 0.1,
+    "ButtonBindPositive": null,
+    "ButtonBindNegative": null
+   },
+   "P1 Y Axis": {
+    "Value": "X1 LeftThumbY Axis",
+    "Mult": 1.0,
+    "Deadzone": 0.1,
+    "ButtonBindPositive": null,
+    "ButtonBindNegative": null
+   },
+   "P2 X Axis": {
+    "Value": "",
+    "Mult": 1.0,
+    "Deadzone": 0.1,
+    "ButtonBindPositive": null,
+    "ButtonBindNegative": null
+   },
+   "P2 Y Axis": {
+    "Value": "",
+    "Mult": 1.0,
+    "Deadzone": 0.1,
+    "ButtonBindPositive": null,
+    "ButtonBindNegative": null
+   },
+   "P3 X Axis": {
+    "Value": "",
+    "Mult": 1.0,
+    "Deadzone": 0.1,
+    "ButtonBindPositive": null,
+    "ButtonBindNegative": null
+   },
+   "P3 Y Axis": {
+    "Value": "",
+    "Mult": 1.0,
+    "Deadzone": 0.1,
+    "ButtonBindPositive": null,
+    "ButtonBindNegative": null
+   },
+   "P4 X Axis": {
+    "Value": "",
+    "Mult": 1.0,
+    "Deadzone": 0.1,
+    "ButtonBindPositive": null,
+    "ButtonBindNegative": null
+   },
+   "P4 Y Axis": {
+    "Value": "",
+    "Mult": 1.0,
+    "Deadzone": 0.1,
+    "ButtonBindPositive": null,
+    "ButtonBindNegative": null
+   }
+  }
+ },
+ "PathEntries": {
+  "Paths": [
+   {
+    "Type": "Save RAM",
+    "Path": "@SAVEDIR@",
+    "System": "N64"
+   }
+  ],
+  "UseRecentForRoms": false,
+  "LastRomPath": "."
+ },
+ "AutosaveSaveRAM": false,
+ "BackupSaveram": false,
+ "AutoLoadLastSaveSlot": false,
+ "SpeedPercent": 100,
+ "Unthrottled": false,
+ "ClockThrottle": true,
+ "DispSpeedupFeatures": 2,
+ "RunInBackground": true,
+ "PauseWhenMenuActivated": false,
+ "SoundVolume": 60
+}

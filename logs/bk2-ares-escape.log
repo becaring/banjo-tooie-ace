@@ -1,0 +1,9 @@
+start frame 1 movie true mode PLAY length 34542
+at-warp-pad frame 5542 hash 1D2D481F864AE5D4 expected 1D2D481F864AE5D4 map 15d moves 30
+ready frame 7690 hash 14C8F06CBA2F6F42 expected 14C8F06CBA2F6F42 map 15d moves 30
+stage-0 frame 12321 hash FE81287217BF336D expected FE81287217BF336D map 15d moves 30
+stage-2 frame 21374 hash D98C359BEAD030EF expected D98C359BEAD030EF map 15d moves 30
+stage-4 frame 26227 hash CD316A5757579887 expected CD316A5757579887 map 15d moves 30
+jump-ready frame 28282 hash 547841DB367BD12F expected 547841DB367BD12F map 15d moves 30
+escape frame 34542 hash D68C4EC365D8F257 expected D68C4EC365D8F257 map 15d moves 40
+match 7 of 6 hashes | map 15d mode 3 kind 0 slot -1 moves 40 | ESCAPED
